@@ -1,0 +1,179 @@
+<UserControl x:Class="BadrAlDeen.WPF.Views.Settings.SettingsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="220" />
+            <ColumnDefinition Width="*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- Side Tabs (Win11 style) -->
+        <Border Grid.Column="0" Background="White" CornerRadius="16,0,0,16"
+                Padding="8,16" Margin="0,0,16,0"
+                Effect="{StaticResource CardShadow}">
+            <StackPanel>
+                <TextBlock Text="الإعدادات" Style="{StaticResource HeadingMD}"
+                           Margin="16,0,0,24" />
+
+                <RadioButton Style="{StaticResource SidebarNavButton}"
+                             Foreground="{StaticResource TextPrimaryBrush}"
+                             IsChecked="True" Click="TabCompany_Click">
+                    <TextBlock Text="🏢 معلومات الشركة" FontFamily="Tajawal, Segoe UI" />
+                </RadioButton>
+
+                <RadioButton Style="{StaticResource SidebarNavButton}"
+                             Foreground="{StaticResource TextPrimaryBrush}"
+                             Click="TabUsers_Click">
+                    <TextBlock Text="👥 المستخدمين" FontFamily="Tajawal, Segoe UI" />
+                </RadioButton>
+
+                <RadioButton Style="{StaticResource SidebarNavButton}"
+                             Foreground="{StaticResource TextPrimaryBrush}"
+                             Click="TabPrinters_Click">
+                    <TextBlock Text="🖨️ الطابعات" FontFamily="Tajawal, Segoe UI" />
+                </RadioButton>
+
+                <RadioButton Style="{StaticResource SidebarNavButton}"
+                             Foreground="{StaticResource TextPrimaryBrush}"
+                             Click="TabBackup_Click">
+                    <TextBlock Text="💾 النسخ الاحتياطي" FontFamily="Tajawal, Segoe UI" />
+                </RadioButton>
+            </StackPanel>
+        </Border>
+
+        <!-- Content Area -->
+        <Border Grid.Column="1" Style="{StaticResource CardBorder}">
+            <ScrollViewer VerticalScrollBarVisibility="Auto">
+                <StackPanel Margin="8">
+                    <!-- Company Tab (default) -->
+                    <StackPanel Visibility="{Binding SelectedTab, Converter={StaticResource TabVisConverter}, ConverterParameter=Company}">
+                        <TextBlock Text="معلومات الشركة" Style="{StaticResource HeadingLG}"
+                                   Margin="0,0,0,24" />
+
+                        <TextBlock Text="اسم الشركة" Style="{StaticResource HeadingSM}" Margin="0,0,0,8" />
+                        <TextBox Style="{StaticResource ModernTextBox}"
+                                 Text="{Binding CompanyName}" Height="44" Margin="0,0,0,16" />
+
+                        <TextBlock Text="رقم الهاتف" Style="{StaticResource HeadingSM}" Margin="0,0,0,8" />
+                        <TextBox Style="{StaticResource ModernTextBox}"
+                                 Text="{Binding CompanyPhone}" Height="44" Margin="0,0,0,16" />
+
+                        <TextBlock Text="العنوان" Style="{StaticResource HeadingSM}" Margin="0,0,0,8" />
+                        <TextBox Style="{StaticResource ModernTextBox}"
+                                 Text="{Binding CompanyAddress}" Height="44" Margin="0,0,0,24" />
+
+                        <Button Content="حفظ التغييرات"
+                                Style="{StaticResource PrimaryButton}"
+                                HorizontalAlignment="Right"
+                                Width="200" Height="48" />
+                    </StackPanel>
+
+                    <!-- Users Tab -->
+                    <StackPanel Visibility="{Binding SelectedTab, Converter={StaticResource TabVisConverter}, ConverterParameter=Users}">
+                        <TextBlock Text="إدارة المستخدمين والصلاحيات"
+                                   Style="{StaticResource HeadingLG}"
+                                   Margin="0,0,0,24" />
+
+                        <ItemsControl ItemsSource="{Binding Users}">
+                            <ItemsControl.ItemTemplate>
+                                <DataTemplate>
+                                    <Border Margin="0,0,0,16" Padding="20"
+                                            CornerRadius="16"
+                                            Background="{StaticResource RowAlternateBrush}">
+                                        <Grid>
+                                            <Grid.ColumnDefinitions>
+                                                <ColumnDefinition Width="Auto" />
+                                                <ColumnDefinition Width="*" />
+                                                <ColumnDefinition Width="Auto" />
+                                            </Grid.ColumnDefinitions>
+
+                                            <!-- Avatar -->
+                                            <Border Grid.Column="0" Width="48" Height="48"
+                                                    CornerRadius="24"
+                                                    Background="{StaticResource PrimaryBrush}"
+                                                    Margin="0,0,16,0">
+                                                <TextBlock Text="👤" FontSize="20"
+                                                           HorizontalAlignment="Center"
+                                                           VerticalAlignment="Center" />
+                                            </Border>
+
+                                            <!-- Info -->
+                                            <StackPanel Grid.Column="1" VerticalAlignment="Center">
+                                                <TextBlock Text="{Binding FullName}"
+                                                           FontFamily="Tajawal, Segoe UI"
+                                                           FontWeight="Bold" FontSize="15" />
+                                                <TextBlock FontFamily="Tajawal, Segoe UI" FontSize="12"
+                                                           Foreground="{StaticResource TextSecondaryBrush}">
+                                                    <Run Text="{Binding Role}" />
+                                                    <Run Text=" — " />
+                                                    <Run Text="{Binding Username}" />
+                                                </TextBlock>
+                                            </StackPanel>
+
+                                            <!-- Toggle switches for permissions -->
+                                            <StackPanel Grid.Column="2" Orientation="Horizontal"
+                                                        VerticalAlignment="Center">
+                                                <StackPanel Margin="0,0,16,0" HorizontalAlignment="Center">
+                                                    <TextBlock Text="POS" FontFamily="Tajawal, Segoe UI"
+                                                               FontSize="10" HorizontalAlignment="Center"
+                                                               Foreground="{StaticResource TextMutedBrush}" />
+                                                    <ToggleButton Style="{StaticResource ToggleSwitch}"
+                                                                  IsChecked="{Binding Permissions.CanAccessPOS}" />
+                                                </StackPanel>
+                                                <StackPanel Margin="0,0,16,0" HorizontalAlignment="Center">
+                                                    <TextBlock Text="المخزون" FontFamily="Tajawal, Segoe UI"
+                                                               FontSize="10" HorizontalAlignment="Center"
+                                                               Foreground="{StaticResource TextMutedBrush}" />
+                                                    <ToggleButton Style="{StaticResource ToggleSwitch}"
+                                                                  IsChecked="{Binding Permissions.CanAccessInventory}" />
+                                                </StackPanel>
+                                                <StackPanel Margin="0,0,16,0" HorizontalAlignment="Center">
+                                                    <TextBlock Text="التقارير" FontFamily="Tajawal, Segoe UI"
+                                                               FontSize="10" HorizontalAlignment="Center"
+                                                               Foreground="{StaticResource TextMutedBrush}" />
+                                                    <ToggleButton Style="{StaticResource ToggleSwitch}"
+                                                                  IsChecked="{Binding Permissions.CanAccessReports}" />
+                                                </StackPanel>
+                                                <StackPanel HorizontalAlignment="Center">
+                                                    <TextBlock Text="مرتجع" FontFamily="Tajawal, Segoe UI"
+                                                               FontSize="10" HorizontalAlignment="Center"
+                                                               Foreground="{StaticResource TextMutedBrush}" />
+                                                    <ToggleButton Style="{StaticResource ToggleSwitch}"
+                                                                  IsChecked="{Binding Permissions.CanProcessReturns}" />
+                                                </StackPanel>
+                                            </StackPanel>
+                                        </Grid>
+                                    </Border>
+                                </DataTemplate>
+                            </ItemsControl.ItemTemplate>
+                        </ItemsControl>
+                    </StackPanel>
+
+                    <!-- Printers Tab -->
+                    <StackPanel Visibility="{Binding SelectedTab, Converter={StaticResource TabVisConverter}, ConverterParameter=Printers}">
+                        <TextBlock Text="إعدادات الطابعات" Style="{StaticResource HeadingLG}"
+                                   Margin="0,0,0,24" />
+                        <TextBlock Text="طابعة الكاشير" Style="{StaticResource HeadingSM}" Margin="0,0,0,8" />
+                        <TextBox Style="{StaticResource ModernTextBox}"
+                                 Text="{Binding ReceiptPrinter}" Height="44" Margin="0,0,0,16" />
+                        <TextBlock Text="طابعة الباركود" Style="{StaticResource HeadingSM}" Margin="0,0,0,8" />
+                        <TextBox Style="{StaticResource ModernTextBox}"
+                                 Text="{Binding BarcodePrinter}" Height="44" />
+                    </StackPanel>
+
+                    <!-- Backup Tab -->
+                    <StackPanel Visibility="{Binding SelectedTab, Converter={StaticResource TabVisConverter}, ConverterParameter=Backup}">
+                        <TextBlock Text="النسخ الاحتياطي" Style="{StaticResource HeadingLG}"
+                                   Margin="0,0,0,24" />
+                        <Button Content="💾 إنشاء نسخة احتياطية الآن"
+                                Style="{StaticResource PrimaryButton}"
+                                Width="280" Height="48"
+                                HorizontalAlignment="Right" />
+                    </StackPanel>
+                </StackPanel>
+            </ScrollViewer>
+        </Border>
+    </Grid>
+</UserControl>

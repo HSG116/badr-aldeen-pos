@@ -1,0 +1,342 @@
+<UserControl x:Class="BadrAlDeen.WPF.Views.POS.POSPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft">
+
+    <Grid>
+        <Grid.ColumnDefinitions>
+            <ColumnDefinition Width="7*" />
+            <ColumnDefinition Width="3*" />
+        </Grid.ColumnDefinitions>
+
+        <!-- ═══ Left: Product Catalog (70%) ═══ -->
+        <Grid Grid.Column="0" Margin="0,0,16,0">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="Auto" />
+                <RowDefinition Height="*" />
+            </Grid.RowDefinitions>
+
+            <!-- Search Bar -->
+            <Border Grid.Row="0" Margin="0,0,0,16">
+                <Grid>
+                    <TextBox Style="{StaticResource SearchTextBox}"
+                             Text="{Binding SearchQuery, UpdateSourceTrigger=PropertyChanged}"
+                             FontFamily="Tajawal, Segoe UI"
+                             Tag="بحث بالاسم أو الباركود..."
+                             Height="48" />
+                    <TextBlock Text="🔍" FontSize="18"
+                               HorizontalAlignment="Right"
+                               VerticalAlignment="Center"
+                               Margin="0,0,14,0"
+                               IsHitTestVisible="False" />
+                </Grid>
+            </Border>
+
+            <!-- Category Pills -->
+            <ScrollViewer Grid.Row="1" HorizontalScrollBarVisibility="Auto"
+                          VerticalScrollBarVisibility="Disabled"
+                          Margin="0,0,0,16">
+                <StackPanel Orientation="Horizontal">
+                    <ToggleButton Style="{StaticResource PillToggleButton}"
+                                  Content="الكل"
+                                  IsChecked="True"
+                                  Margin="0,0,8,0"
+                                  Click="AllCategoriesButton_Click" />
+                    <ItemsControl ItemsSource="{Binding Categories}">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <StackPanel Orientation="Horizontal" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <ToggleButton Style="{StaticResource PillToggleButton}"
+                                              Content="{Binding Name}"
+                                              Margin="0,0,8,0"
+                                              Click="CategoryButton_Click" />
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </ScrollViewer>
+
+            <!-- Product Grid -->
+            <ScrollViewer Grid.Row="2"
+                          VerticalScrollBarVisibility="Auto"
+                          HorizontalScrollBarVisibility="Disabled">
+                <ItemsControl ItemsSource="{Binding Products}">
+                    <ItemsControl.ItemsPanel>
+                        <ItemsPanelTemplate>
+                            <WrapPanel />
+                        </ItemsPanelTemplate>
+                    </ItemsControl.ItemsPanel>
+                    <ItemsControl.ItemTemplate>
+                        <DataTemplate>
+                            <Border Width="150" Margin="0,0,12,12"
+                                    CornerRadius="16"
+                                    Background="White"
+                                    Cursor="Hand"
+                                    Effect="{StaticResource CardShadow}"
+                                    MouseDown="ProductCard_Click">
+                                <StackPanel>
+                                    <!-- Product Image Placeholder -->
+                                    <Border Height="100" CornerRadius="16,16,0,0"
+                                            Background="#F0FDF4">
+                                        <TextBlock Text="🥜" FontSize="36"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center" />
+                                    </Border>
+
+                                    <StackPanel Margin="12,8">
+                                        <TextBlock Text="{Binding Name}"
+                                                   FontFamily="Tajawal, Segoe UI"
+                                                   FontWeight="SemiBold"
+                                                   FontSize="13"
+                                                   Foreground="{StaticResource TextPrimaryBrush}"
+                                                   TextTrimming="CharacterEllipsis" />
+                                        <TextBlock Text="{Binding SalePrice, StringFormat='{}{0:N2} ر.س'}"
+                                                   FontFamily="Tajawal, Segoe UI"
+                                                   FontWeight="Bold"
+                                                   FontSize="15"
+                                                   Foreground="{StaticResource AccentBrush}"
+                                                   Margin="0,4,0,0" />
+                                    </StackPanel>
+                                </StackPanel>
+                            </Border>
+                        </DataTemplate>
+                    </ItemsControl.ItemTemplate>
+                </ItemsControl>
+            </ScrollViewer>
+        </Grid>
+
+        <!-- ═══ Right: Cart / Invoice (30%) ═══ -->
+        <Border Grid.Column="1" Background="White" CornerRadius="20"
+                Effect="{StaticResource CardShadow}">
+            <Grid>
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="Auto" />
+                    <RowDefinition Height="*" />
+                    <RowDefinition Height="Auto" />
+                </Grid.RowDefinitions>
+
+                <!-- Cart Header -->
+                <Border Grid.Row="0" Padding="20,16"
+                        BorderBrush="{StaticResource BorderLightBrush}"
+                        BorderThickness="0,0,0,1">
+                    <Grid>
+                        <TextBlock Text="الفاتورة"
+                                   Style="{StaticResource HeadingMD}" />
+                        <Button Content="🗑️ مسح"
+                                Style="{StaticResource GhostButton}"
+                                HorizontalAlignment="Left"
+                                FontSize="12" Padding="8,4"
+                                Foreground="{StaticResource DangerBrush}"
+                                Click="ClearCart_Click" />
+                    </Grid>
+                </Border>
+
+                <!-- Cart Items List -->
+                <ScrollViewer Grid.Row="1" Padding="16,8"
+                              VerticalScrollBarVisibility="Auto">
+                    <ItemsControl ItemsSource="{Binding CartItems}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Padding="12" Margin="0,0,0,8"
+                                        CornerRadius="12"
+                                        Background="{StaticResource RowAlternateBrush}">
+                                    <Grid>
+                                        <Grid.ColumnDefinitions>
+                                            <ColumnDefinition Width="*" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                            <ColumnDefinition Width="Auto" />
+                                        </Grid.ColumnDefinitions>
+
+                                        <!-- Product Name -->
+                                        <StackPanel Grid.Column="0" VerticalAlignment="Center">
+                                            <TextBlock Text="{Binding Product.Name}"
+                                                       FontFamily="Tajawal, Segoe UI"
+                                                       FontWeight="SemiBold"
+                                                       FontSize="13"
+                                                       TextTrimming="CharacterEllipsis" />
+                                            <TextBlock Text="{Binding LineTotal, StringFormat='{}{0:N2} ر.س'}"
+                                                       FontFamily="Tajawal, Segoe UI"
+                                                       FontSize="12"
+                                                       Foreground="{StaticResource AccentBrush}"
+                                                       FontWeight="Bold" />
+                                        </StackPanel>
+
+                                        <!-- Quantity Controls -->
+                                        <Button Grid.Column="1" Content="-"
+                                                Style="{StaticResource CircleIconButton}"
+                                                Click="DecrementQuantity_Click"
+                                                Margin="4,0" />
+
+                                        <TextBlock Grid.Column="2"
+                                                   Text="{Binding Quantity}"
+                                                   FontFamily="Tajawal, Segoe UI"
+                                                   FontWeight="Bold" FontSize="14"
+                                                   VerticalAlignment="Center"
+                                                   MinWidth="28"
+                                                   TextAlignment="Center" />
+
+                                        <Button Grid.Column="3" Content="+"
+                                                Style="{StaticResource CircleIconButton}"
+                                                Click="IncrementQuantity_Click"
+                                                Margin="4,0" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </ScrollViewer>
+
+                <!-- Cart Footer / Totals -->
+                <Border Grid.Row="2" Padding="20,16"
+                        CornerRadius="0,0,20,20">
+                    <StackPanel>
+                        <Border Background="{StaticResource BackgroundBrush}"
+                                CornerRadius="12" Padding="16,12"
+                                Margin="0,0,0,12">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,4">
+                                    <TextBlock Text="المجموع الفرعي"
+                                               FontFamily="Tajawal, Segoe UI"
+                                               Foreground="{StaticResource TextSecondaryBrush}" />
+                                    <TextBlock Text="{Binding CartTotal, StringFormat='{}{0:N2} ر.س'}"
+                                               FontFamily="Tajawal, Segoe UI"
+                                               FontWeight="SemiBold"
+                                               HorizontalAlignment="Left" />
+                                </Grid>
+                                <Grid Margin="0,0,0,4">
+                                    <TextBlock Text="الضريبة (15%)"
+                                               FontFamily="Tajawal, Segoe UI"
+                                               Foreground="{StaticResource TextSecondaryBrush}" />
+                                    <TextBlock Text="{Binding CartTax, StringFormat='{}{0:N2} ر.س'}"
+                                               FontFamily="Tajawal, Segoe UI"
+                                               HorizontalAlignment="Left" />
+                                </Grid>
+                                <Border Height="1" Background="{StaticResource BorderBrush}"
+                                        Margin="0,4" />
+                                <Grid Margin="0,4,0,0">
+                                    <TextBlock Text="الإجمالي النهائي"
+                                               FontFamily="Tajawal, Segoe UI"
+                                               FontWeight="Bold" FontSize="16"
+                                               Foreground="{StaticResource PrimaryBrush}" />
+                                    <TextBlock Text="{Binding CartGrandTotal, StringFormat='{}{0:N2} ر.س'}"
+                                               Style="{StaticResource PriceText}"
+                                               HorizontalAlignment="Left" />
+                                </Grid>
+                            </StackPanel>
+                        </Border>
+
+                        <!-- Pay Button (F1) -->
+                        <Button Style="{StaticResource PrimaryButton}"
+                                Height="56" FontSize="18"
+                                Click="PayButton_Click">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="💳 دفع" FontFamily="Tajawal, Segoe UI"
+                                           FontWeight="Bold" />
+                                <TextBlock Text="(F1)" FontFamily="Tajawal, Segoe UI"
+                                           Margin="8,0,0,0" Opacity="0.7" />
+                            </StackPanel>
+                        </Button>
+                    </StackPanel>
+                </Border>
+            </Grid>
+        </Border>
+
+        <!-- ═══ Payment Modal ═══ -->
+        <Grid Grid.ColumnSpan="2"
+              Visibility="{Binding ShowPaymentModal, Converter={StaticResource BoolToVisConverter}}">
+            <!-- Backdrop blur -->
+            <Border Background="#80000000" />
+
+            <!-- Modal -->
+            <Border Width="450" Background="White"
+                    CornerRadius="20"
+                    Effect="{StaticResource CardShadowHover}"
+                    Padding="32"
+                    VerticalAlignment="Center"
+                    HorizontalAlignment="Center">
+                <StackPanel>
+                    <TextBlock Text="إتمام الدفع"
+                               Style="{StaticResource HeadingLG}"
+                               HorizontalAlignment="Center"
+                               Margin="0,0,0,24" />
+
+                    <!-- Payment Method -->
+                    <TextBlock Text="طريقة الدفع"
+                               Style="{StaticResource HeadingSM}"
+                               Margin="0,0,0,12" />
+                    <UniformGrid Columns="3" Margin="0,0,0,24">
+                        <Button Content="💵 نقدي"
+                                Style="{StaticResource GhostButton}"
+                                Margin="0,0,8,0" Height="48"
+                                Click="PaymentMethodCash_Click" />
+                        <Button Content="💳 شبكة"
+                                Style="{StaticResource GhostButton}"
+                                Margin="0,0,8,0" Height="48"
+                                Click="PaymentMethodCard_Click" />
+                        <Button Content="📋 آجل"
+                                Style="{StaticResource GhostButton}"
+                                Height="48"
+                                Click="PaymentMethodCredit_Click" />
+                    </UniformGrid>
+
+                    <!-- Amount -->
+                    <TextBlock Text="الإجمالي المطلوب"
+                               Style="{StaticResource BodyTextSecondary}"
+                               HorizontalAlignment="Center" />
+                    <TextBlock Text="{Binding CartGrandTotal, StringFormat='{}{0:N2} ر.س'}"
+                               Style="{StaticResource PriceTextLarge}"
+                               HorizontalAlignment="Center"
+                               Margin="0,4,0,16" />
+
+                    <!-- Paid amount input -->
+                    <TextBlock Text="المبلغ المدفوع"
+                               Style="{StaticResource HeadingSM}"
+                               Margin="0,0,0,8" />
+                    <TextBox Style="{StaticResource ModernTextBox}"
+                             Text="{Binding PaidAmount, UpdateSourceTrigger=PropertyChanged}"
+                             FontSize="20" FontWeight="Bold"
+                             Height="52"
+                             TextAlignment="Center"
+                             Margin="0,0,0,8" />
+
+                    <!-- Change -->
+                    <Border CornerRadius="12" Padding="16,12"
+                            Background="#F0FDF4" Margin="0,0,0,24">
+                        <Grid>
+                            <TextBlock Text="المتبقي للعميل"
+                                       FontFamily="Tajawal, Segoe UI"
+                                       Foreground="{StaticResource TextSecondaryBrush}" />
+                            <TextBlock Text="{Binding ChangeAmount, StringFormat='{}{0:N2} ر.س'}"
+                                       FontFamily="Tajawal, Segoe UI"
+                                       FontWeight="Bold" FontSize="20"
+                                       Foreground="{StaticResource SuccessBrush}"
+                                       HorizontalAlignment="Left" />
+                        </Grid>
+                    </Border>
+
+                    <!-- Actions -->
+                    <Grid>
+                        <Grid.ColumnDefinitions>
+                            <ColumnDefinition Width="*" />
+                            <ColumnDefinition Width="*" />
+                        </Grid.ColumnDefinitions>
+                        <Button Grid.Column="0" Content="إلغاء"
+                                Style="{StaticResource GhostButton}"
+                                Height="48" Margin="0,0,8,0"
+                                Click="ClosePaymentModal_Click" />
+                        <Button Grid.Column="1" Content="تأكيد الدفع ✓"
+                                Style="{StaticResource PrimaryButton}"
+                                Height="48"
+                                Click="CompleteSale_Click" />
+                    </Grid>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

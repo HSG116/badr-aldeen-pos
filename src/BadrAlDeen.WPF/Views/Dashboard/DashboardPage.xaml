@@ -1,0 +1,180 @@
+<UserControl x:Class="BadrAlDeen.WPF.Views.Dashboard.DashboardPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- ═══ Summary Cards ═══ -->
+        <UniformGrid Grid.Row="0" Columns="4" Margin="0,0,0,24">
+            <!-- Today Sales -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,16,0">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="مبيعات اليوم" Style="{StaticResource BodyTextSecondary}" />
+                        <TextBlock Text="{Binding TodaySales, StringFormat='{}{0:N2} ر.س'}"
+                                   Style="{StaticResource PriceText}"
+                                   Margin="0,8,0,0" />
+                    </StackPanel>
+                    <Border Width="44" Height="44" CornerRadius="12"
+                            Background="#ECFDF5"
+                            HorizontalAlignment="Left" VerticalAlignment="Top">
+                        <TextBlock Text="💰" FontSize="20"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Today Invoices -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,16,0">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="عدد الفواتير" Style="{StaticResource BodyTextSecondary}" />
+                        <TextBlock Text="{Binding TodayInvoiceCount}"
+                                   Style="{StaticResource PriceText}"
+                                   Margin="0,8,0,0" />
+                    </StackPanel>
+                    <Border Width="44" Height="44" CornerRadius="12"
+                            Background="#EFF6FF"
+                            HorizontalAlignment="Left" VerticalAlignment="Top">
+                        <TextBlock Text="🧾" FontSize="20"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Low Stock -->
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,16,0">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="أصناف نافدة" Style="{StaticResource BodyTextSecondary}" />
+                        <TextBlock Text="{Binding LowStockProductCount}"
+                                   FontFamily="Tajawal, Segoe UI"
+                                   FontSize="18" FontWeight="Bold"
+                                   Foreground="{StaticResource DangerBrush}"
+                                   Margin="0,8,0,0" />
+                    </StackPanel>
+                    <Border Width="44" Height="44" CornerRadius="12"
+                            Background="#FEF2F2"
+                            HorizontalAlignment="Left" VerticalAlignment="Top">
+                        <TextBlock Text="⚠️" FontSize="20"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+                    </Border>
+                </Grid>
+            </Border>
+
+            <!-- Today Profit -->
+            <Border Style="{StaticResource CardBorder}">
+                <Grid>
+                    <StackPanel>
+                        <TextBlock Text="أرباح اليوم" Style="{StaticResource BodyTextSecondary}" />
+                        <TextBlock Text="{Binding TodayProfit, StringFormat='{}{0:N2} ر.س'}"
+                                   FontFamily="Tajawal, Segoe UI"
+                                   FontSize="18" FontWeight="Bold"
+                                   Foreground="{StaticResource SuccessBrush}"
+                                   Margin="0,8,0,0" />
+                    </StackPanel>
+                    <Border Width="44" Height="44" CornerRadius="12"
+                            Background="#F0FDF4"
+                            HorizontalAlignment="Left" VerticalAlignment="Top">
+                        <TextBlock Text="📈" FontSize="20"
+                                   HorizontalAlignment="Center"
+                                   VerticalAlignment="Center" />
+                    </Border>
+                </Grid>
+            </Border>
+        </UniformGrid>
+
+        <!-- ═══ Bottom Section ═══ -->
+        <Grid Grid.Row="1">
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="2*" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- Chart Area -->
+            <Border Grid.Column="0" Style="{StaticResource CardBorder}" Margin="0,0,16,0">
+                <StackPanel>
+                    <TextBlock Text="المبيعات خلال الأسبوع"
+                               Style="{StaticResource HeadingMD}"
+                               Margin="0,0,0,16" />
+
+                    <!-- Simple bar chart representation -->
+                    <ItemsControl ItemsSource="{Binding WeeklySales}" Height="200">
+                        <ItemsControl.ItemsPanel>
+                            <ItemsPanelTemplate>
+                                <UniformGrid Columns="7" />
+                            </ItemsPanelTemplate>
+                        </ItemsControl.ItemsPanel>
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <StackPanel VerticalAlignment="Bottom"
+                                            HorizontalAlignment="Center"
+                                            Margin="4">
+                                    <Border Background="{StaticResource PrimaryLightBrush}"
+                                            CornerRadius="6,6,0,0"
+                                            Width="36"
+                                            MinHeight="20"
+                                            Height="{Binding Value, Converter={StaticResource SalesToHeightConverter}}" />
+                                    <TextBlock Text="{Binding Key}"
+                                               FontFamily="Tajawal, Segoe UI"
+                                               FontSize="11"
+                                               Foreground="{StaticResource TextSecondaryBrush}"
+                                               HorizontalAlignment="Center"
+                                               Margin="0,4,0,0" />
+                                </StackPanel>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+
+            <!-- Recent Invoices -->
+            <Border Grid.Column="1" Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Text="آخر الفواتير"
+                               Style="{StaticResource HeadingMD}"
+                               Margin="0,0,0,16" />
+
+                    <ItemsControl ItemsSource="{Binding RecentInvoices}">
+                        <ItemsControl.ItemTemplate>
+                            <DataTemplate>
+                                <Border Padding="12" Margin="0,0,0,8"
+                                        CornerRadius="12"
+                                        Background="{StaticResource RowAlternateBrush}">
+                                    <Grid>
+                                        <StackPanel>
+                                            <TextBlock Text="{Binding InvoiceNumber}"
+                                                       FontFamily="Tajawal, Segoe UI"
+                                                       FontWeight="SemiBold"
+                                                       FontSize="13"
+                                                       Foreground="{StaticResource TextPrimaryBrush}" />
+                                            <TextBlock Text="{Binding InvoiceDate, StringFormat='{}{0:HH:mm}'}"
+                                                       FontFamily="Tajawal, Segoe UI"
+                                                       FontSize="11"
+                                                       Foreground="{StaticResource TextMutedBrush}" />
+                                        </StackPanel>
+                                        <TextBlock Text="{Binding TotalAmount, StringFormat='{}{0:N2} ر.س'}"
+                                                   FontFamily="Tajawal, Segoe UI"
+                                                   FontWeight="Bold"
+                                                   FontSize="14"
+                                                   Foreground="{StaticResource PrimaryBrush}"
+                                                   HorizontalAlignment="Left"
+                                                   VerticalAlignment="Center" />
+                                    </Grid>
+                                </Border>
+                            </DataTemplate>
+                        </ItemsControl.ItemTemplate>
+                    </ItemsControl>
+                </StackPanel>
+            </Border>
+        </Grid>
+    </Grid>
+</UserControl>

@@ -1,0 +1,71 @@
+<UserControl x:Class="BadrAlDeen.WPF.Views.Suppliers.SuppliersPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <Grid Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="إدارة الموردين" Style="{StaticResource HeadingLG}" />
+            <Button Content="+ إضافة مورد"
+                    Style="{StaticResource PrimaryButton}"
+                    HorizontalAlignment="Left"
+                    Click="AddSupplier_Click" />
+        </Grid>
+
+        <ScrollViewer Grid.Row="1" VerticalScrollBarVisibility="Auto">
+            <ItemsControl ItemsSource="{Binding Suppliers}">
+                <ItemsControl.ItemsPanel>
+                    <ItemsPanelTemplate>
+                        <WrapPanel />
+                    </ItemsPanelTemplate>
+                </ItemsControl.ItemsPanel>
+                <ItemsControl.ItemTemplate>
+                    <DataTemplate>
+                        <Border Width="280" Margin="0,0,16,16"
+                                Style="{StaticResource CardBorder}"
+                                Cursor="Hand"
+                                MouseDown="SupplierCard_Click">
+                            <StackPanel>
+                                <Grid Margin="0,0,0,12">
+                                    <Border Width="48" Height="48" CornerRadius="24"
+                                            Background="{StaticResource InfoBrush}"
+                                            HorizontalAlignment="Right">
+                                        <TextBlock Text="🏭" FontSize="20"
+                                                   HorizontalAlignment="Center"
+                                                   VerticalAlignment="Center" />
+                                    </Border>
+                                </Grid>
+
+                                <TextBlock Text="{Binding Name}"
+                                           FontFamily="Tajawal, Segoe UI"
+                                           FontWeight="Bold" FontSize="16"
+                                           Foreground="{StaticResource TextPrimaryBrush}" />
+                                <TextBlock Text="{Binding Phone}"
+                                           FontFamily="Tajawal, Segoe UI"
+                                           FontSize="13"
+                                           Foreground="{StaticResource TextSecondaryBrush}"
+                                           Margin="0,4,0,8" />
+
+                                <Border CornerRadius="8" Padding="8,4"
+                                        Background="{StaticResource RowAlternateBrush}"
+                                        HorizontalAlignment="Right">
+                                    <TextBlock FontFamily="Tajawal, Segoe UI" FontSize="13">
+                                        <Run Text="الرصيد:" Foreground="{StaticResource TextSecondaryBrush}" />
+                                        <Run Text="{Binding Balance, StringFormat='{}{0:N2} ر.س'}"
+                                             FontWeight="Bold"
+                                             Foreground="{StaticResource InfoBrush}" />
+                                    </TextBlock>
+                                </Border>
+                            </StackPanel>
+                        </Border>
+                    </DataTemplate>
+                </ItemsControl.ItemTemplate>
+            </ItemsControl>
+        </ScrollViewer>
+    </Grid>
+</UserControl>

@@ -1,0 +1,84 @@
+<UserControl x:Class="BadrAlDeen.WPF.Views.Reports.ReportsPage"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             FlowDirection="RightToLeft">
+
+    <Grid>
+        <Grid.RowDefinitions>
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="Auto" />
+            <RowDefinition Height="*" />
+        </Grid.RowDefinitions>
+
+        <!-- Header with period buttons -->
+        <Grid Grid.Row="0" Margin="0,0,0,16">
+            <TextBlock Text="التقارير والإحصائيات" Style="{StaticResource HeadingLG}" />
+            <StackPanel Orientation="Horizontal" HorizontalAlignment="Left">
+                <Button Content="اليوم" Style="{StaticResource GhostButton}"
+                        Margin="0,0,8,0" Click="PeriodToday_Click" />
+                <Button Content="هذا الأسبوع" Style="{StaticResource GhostButton}"
+                        Margin="0,0,8,0" Click="PeriodWeek_Click" />
+                <Button Content="هذا الشهر" Style="{StaticResource GhostButton}"
+                        Click="PeriodMonth_Click" />
+            </StackPanel>
+        </Grid>
+
+        <!-- Summary Cards -->
+        <UniformGrid Grid.Row="1" Columns="3" Margin="0,0,0,24">
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,16,0">
+                <StackPanel>
+                    <TextBlock Text="إجمالي المبيعات" Style="{StaticResource BodyTextSecondary}" />
+                    <TextBlock Text="{Binding TotalSales, StringFormat='{}{0:N2} ر.س'}"
+                               Style="{StaticResource PriceText}" Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardBorder}" Margin="0,0,16,0">
+                <StackPanel>
+                    <TextBlock Text="صافي الأرباح" Style="{StaticResource BodyTextSecondary}" />
+                    <TextBlock Text="{Binding TotalProfit, StringFormat='{}{0:N2} ر.س'}"
+                               FontFamily="Tajawal, Segoe UI" FontSize="18" FontWeight="Bold"
+                               Foreground="{StaticResource SuccessBrush}"
+                               Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+            <Border Style="{StaticResource CardBorder}">
+                <StackPanel>
+                    <TextBlock Text="عدد الفواتير" Style="{StaticResource BodyTextSecondary}" />
+                    <TextBlock Text="{Binding TotalInvoices}"
+                               FontFamily="Tajawal, Segoe UI" FontSize="18" FontWeight="Bold"
+                               Foreground="{StaticResource InfoBrush}"
+                               Margin="0,8,0,0" />
+                </StackPanel>
+            </Border>
+        </UniformGrid>
+
+        <!-- Invoices DataGrid -->
+        <Border Grid.Row="2" Style="{StaticResource CardBorder}">
+            <StackPanel>
+                <Grid Margin="0,0,0,16">
+                    <TextBlock Text="سجل الفواتير" Style="{StaticResource HeadingMD}" />
+                    <Button Content="📥 تصدير إلى Excel"
+                            Style="{StaticResource AccentButton}"
+                            HorizontalAlignment="Left"
+                            Padding="16,8" />
+                </Grid>
+                <DataGrid Style="{StaticResource ModernDataGrid}"
+                          ItemsSource="{Binding Invoices}"
+                          ColumnHeaderStyle="{StaticResource ModernDataGridColumnHeader}"
+                          RowStyle="{StaticResource ModernDataGridRow}"
+                          CellStyle="{StaticResource ModernDataGridCell}"
+                          AlternationCount="2"
+                          MaxHeight="400">
+                    <DataGrid.Columns>
+                        <DataGridTextColumn Header="رقم الفاتورة" Binding="{Binding InvoiceNumber}" Width="*" />
+                        <DataGridTextColumn Header="التاريخ" Binding="{Binding InvoiceDate, StringFormat='{}{0:yyyy/MM/dd HH:mm}'}" Width="*" />
+                        <DataGridTextColumn Header="الإجمالي" Binding="{Binding TotalAmount, StringFormat='{}{0:N2}'}" Width="100" />
+                        <DataGridTextColumn Header="المدفوع" Binding="{Binding PaidAmount, StringFormat='{}{0:N2}'}" Width="100" />
+                        <DataGridTextColumn Header="طريقة الدفع" Binding="{Binding PaymentMethod}" Width="100" />
+                        <DataGridTextColumn Header="الحالة" Binding="{Binding Status}" Width="80" />
+                    </DataGrid.Columns>
+                </DataGrid>
+            </StackPanel>
+        </Border>
+    </Grid>
+</UserControl>

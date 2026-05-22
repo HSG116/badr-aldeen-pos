@@ -1,0 +1,31 @@
+<Application x:Class="BadrAlDeen.WPF.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:converters="clr-namespace:BadrAlDeen.WPF.Converters">
+
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Themes/Colors.xaml" />
+                <ResourceDictionary Source="Themes/Typography.xaml" />
+                <ResourceDictionary Source="Themes/Controls.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Global Converters -->
+            <converters:BoolToVisibilityConverter x:Key="BoolToVisConverter" />
+            <converters:InverseBoolConverter x:Key="InverseBoolConverter" />
+            <converters:DecimalToCurrencyConverter x:Key="CurrencyConverter" />
+            <converters:SidebarWidthConverter x:Key="SidebarWidthConverter" />
+            <converters:InverseBoolToVisibilityConverter x:Key="InverseBoolToVisConverter" />
+            <converters:NavItemConverter x:Key="NavItemConverter" />
+            <converters:IntToVisibilityConverter x:Key="IntToVisConverter" />
+            <converters:InitialsConverter x:Key="InitialsConverter" />
+            <converters:SalesToHeightConverter x:Key="SalesToHeightConverter" />
+            <converters:StockBackgroundConverter x:Key="StockBgConverter" />
+            <converters:StockForegroundConverter x:Key="StockColorConverter" />
+            <converters:EditAddTitleConverter x:Key="EditAddTitleConverter" />
+            <converters:TabVisibilityConverter x:Key="TabVisConverter" />
+            <converters:NotNullToVisibilityConverter x:Key="NotNullToVisConverter" />
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

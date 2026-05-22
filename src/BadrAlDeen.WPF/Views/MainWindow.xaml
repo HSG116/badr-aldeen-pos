@@ -1,0 +1,289 @@
+<Window x:Class="BadrAlDeen.WPF.Views.MainWindow"
+        xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:dashboard="clr-namespace:BadrAlDeen.WPF.Views.Dashboard"
+        xmlns:pos="clr-namespace:BadrAlDeen.WPF.Views.POS"
+        xmlns:inventory="clr-namespace:BadrAlDeen.WPF.Views.Inventory"
+        xmlns:customers="clr-namespace:BadrAlDeen.WPF.Views.Customers"
+        xmlns:suppliers="clr-namespace:BadrAlDeen.WPF.Views.Suppliers"
+        xmlns:reports="clr-namespace:BadrAlDeen.WPF.Views.Reports"
+        xmlns:settings="clr-namespace:BadrAlDeen.WPF.Views.Settings"
+        xmlns:vm="clr-namespace:BadrAlDeen.WPF.ViewModels"
+        Title="محمصة بدر الدين — نظام المبيعات"
+        WindowState="Maximized"
+        WindowStyle="None"
+        AllowsTransparency="True"
+        Background="Transparent"
+        FlowDirection="RightToLeft"
+        KeyDown="Window_KeyDown">
+
+    <Border CornerRadius="0" Background="{StaticResource BackgroundBrush}">
+        <Grid>
+            <Grid.ColumnDefinitions>
+                <ColumnDefinition Width="Auto" />
+                <ColumnDefinition Width="*" />
+            </Grid.ColumnDefinitions>
+
+            <!-- ═══ Sidebar ═══ -->
+            <Border Grid.Column="0"
+                    Background="{StaticResource SidebarBrush}"
+                    Width="{Binding IsSidebarCollapsed, Converter={StaticResource SidebarWidthConverter}}"
+                    Padding="0,16">
+                <Grid>
+                    <Grid.RowDefinitions>
+                        <RowDefinition Height="Auto" />
+                        <RowDefinition Height="*" />
+                        <RowDefinition Height="Auto" />
+                    </Grid.RowDefinitions>
+
+                    <!-- Brand Header -->
+                    <StackPanel Grid.Row="0" Margin="16,8,16,24">
+                        <Border Width="48" Height="48" CornerRadius="24"
+                                Background="#D4AF37"
+                                HorizontalAlignment="Center" Margin="0,0,0,8">
+                            <TextBlock Text="بدر" FontSize="18" FontWeight="Bold"
+                                       Foreground="#064E3B"
+                                       HorizontalAlignment="Center"
+                                       VerticalAlignment="Center"
+                                       FontFamily="Tajawal, Segoe UI" />
+                        </Border>
+                        <TextBlock Text="محمصة بدر الدين"
+                                   FontSize="13" Foreground="#D4AF37"
+                                   HorizontalAlignment="Center"
+                                   FontFamily="Tajawal, Segoe UI"
+                                   FontWeight="SemiBold"
+                                   Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource InverseBoolToVisConverter}}" />
+                    </StackPanel>
+
+                    <!-- Navigation Items -->
+                    <StackPanel Grid.Row="1">
+                        <RadioButton Style="{StaticResource SidebarNavButton}"
+                                     IsChecked="{Binding SelectedNavItem, Converter={StaticResource NavItemConverter}, ConverterParameter=Dashboard}"
+                                     Click="NavItem_Click" Tag="Dashboard">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="🏠" FontSize="18" Width="28" />
+                                <TextBlock Text="لوحة القيادة" Margin="8,0,0,0"
+                                           FontFamily="Tajawal, Segoe UI"
+                                           VerticalAlignment="Center"
+                                           Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource InverseBoolToVisConverter}}" />
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton Style="{StaticResource SidebarNavButton}"
+                                     IsChecked="{Binding SelectedNavItem, Converter={StaticResource NavItemConverter}, ConverterParameter=POS}"
+                                     Click="NavItem_Click" Tag="POS">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="🛒" FontSize="18" Width="28" />
+                                <TextBlock Text="نقطة البيع" Margin="8,0,0,0"
+                                           FontFamily="Tajawal, Segoe UI"
+                                           VerticalAlignment="Center"
+                                           Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource InverseBoolToVisConverter}}" />
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton Style="{StaticResource SidebarNavButton}"
+                                     IsChecked="{Binding SelectedNavItem, Converter={StaticResource NavItemConverter}, ConverterParameter=Inventory}"
+                                     Click="NavItem_Click" Tag="Inventory">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="📦" FontSize="18" Width="28" />
+                                <TextBlock Text="المخزون" Margin="8,0,0,0"
+                                           FontFamily="Tajawal, Segoe UI"
+                                           VerticalAlignment="Center"
+                                           Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource InverseBoolToVisConverter}}" />
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton Style="{StaticResource SidebarNavButton}"
+                                     IsChecked="{Binding SelectedNavItem, Converter={StaticResource NavItemConverter}, ConverterParameter=Customers}"
+                                     Click="NavItem_Click" Tag="Customers">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="👥" FontSize="18" Width="28" />
+                                <TextBlock Text="العملاء" Margin="8,0,0,0"
+                                           FontFamily="Tajawal, Segoe UI"
+                                           VerticalAlignment="Center"
+                                           Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource InverseBoolToVisConverter}}" />
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton Style="{StaticResource SidebarNavButton}"
+                                     IsChecked="{Binding SelectedNavItem, Converter={StaticResource NavItemConverter}, ConverterParameter=Suppliers}"
+                                     Click="NavItem_Click" Tag="Suppliers">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="🏭" FontSize="18" Width="28" />
+                                <TextBlock Text="الموردين" Margin="8,0,0,0"
+                                           FontFamily="Tajawal, Segoe UI"
+                                           VerticalAlignment="Center"
+                                           Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource InverseBoolToVisConverter}}" />
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton Style="{StaticResource SidebarNavButton}"
+                                     IsChecked="{Binding SelectedNavItem, Converter={StaticResource NavItemConverter}, ConverterParameter=Reports}"
+                                     Click="NavItem_Click" Tag="Reports">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="📊" FontSize="18" Width="28" />
+                                <TextBlock Text="التقارير" Margin="8,0,0,0"
+                                           FontFamily="Tajawal, Segoe UI"
+                                           VerticalAlignment="Center"
+                                           Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource InverseBoolToVisConverter}}" />
+                            </StackPanel>
+                        </RadioButton>
+
+                        <RadioButton Style="{StaticResource SidebarNavButton}"
+                                     IsChecked="{Binding SelectedNavItem, Converter={StaticResource NavItemConverter}, ConverterParameter=Settings}"
+                                     Click="NavItem_Click" Tag="Settings">
+                            <StackPanel Orientation="Horizontal">
+                                <TextBlock Text="⚙️" FontSize="18" Width="28" />
+                                <TextBlock Text="الإعدادات" Margin="8,0,0,0"
+                                           FontFamily="Tajawal, Segoe UI"
+                                           VerticalAlignment="Center"
+                                           Visibility="{Binding IsSidebarCollapsed, Converter={StaticResource InverseBoolToVisConverter}}" />
+                            </StackPanel>
+                        </RadioButton>
+                    </StackPanel>
+
+                    <!-- Bottom: Collapse + Logout -->
+                    <StackPanel Grid.Row="2" Margin="8,0,8,8">
+                        <Button Content="☰" Style="{StaticResource GhostButton}"
+                                Foreground="#A7F3D0" FontSize="18"
+                                Click="ToggleSidebar_Click"
+                                HorizontalAlignment="Center"
+                                Margin="0,0,0,4" />
+                        <Button Content="🚪" Style="{StaticResource GhostButton}"
+                                Foreground="#FCA5A5" FontSize="16"
+                                Click="Logout_Click"
+                                HorizontalAlignment="Center" />
+                    </StackPanel>
+                </Grid>
+            </Border>
+
+            <!-- ═══ Main Content Area ═══ -->
+            <Grid Grid.Column="1">
+                <Grid.RowDefinitions>
+                    <RowDefinition Height="64" />
+                    <RowDefinition Height="*" />
+                </Grid.RowDefinitions>
+
+                <!-- Header Bar -->
+                <Border Grid.Row="0" Background="White"
+                        Padding="24,0"
+                        Effect="{StaticResource CardShadow}">
+                    <Grid>
+                        <StackPanel Orientation="Horizontal"
+                                    HorizontalAlignment="Right"
+                                    VerticalAlignment="Center">
+                            <TextBlock Text="{Binding SelectedNavItem}"
+                                       Style="{StaticResource HeadingMD}"
+                                       VerticalAlignment="Center" />
+                        </StackPanel>
+
+                        <StackPanel Orientation="Horizontal"
+                                    HorizontalAlignment="Left"
+                                    VerticalAlignment="Center">
+                            <!-- Low stock badge -->
+                            <Border CornerRadius="12" Background="#FEF2F2"
+                                    Padding="12,6" Margin="0,0,16,0"
+                                    Visibility="{Binding LowStockCount, Converter={StaticResource IntToVisConverter}}">
+                                <TextBlock FontFamily="Tajawal, Segoe UI" FontSize="12">
+                                    <Run Text="⚠️" />
+                                    <Run Text="{Binding LowStockCount}" />
+                                    <Run Text="أصناف منخفضة" />
+                                </TextBlock>
+                            </Border>
+
+                            <!-- Clock -->
+                            <TextBlock Text="{Binding CurrentTime}"
+                                       FontFamily="Tajawal, Segoe UI"
+                                       FontSize="14" FontWeight="SemiBold"
+                                       Foreground="{StaticResource TextSecondaryBrush}"
+                                       VerticalAlignment="Center"
+                                       Margin="0,0,16,0" />
+
+                            <!-- User -->
+                            <Border Width="36" Height="36" CornerRadius="18"
+                                    Background="{StaticResource PrimaryBrush}"
+                                    Margin="0,0,8,0">
+                                <TextBlock Text="{Binding CurrentUser.FullName, Converter={StaticResource InitialsConverter}}"
+                                           Foreground="White" FontSize="13" FontWeight="Bold"
+                                           HorizontalAlignment="Center"
+                                           VerticalAlignment="Center"
+                                           FontFamily="Tajawal, Segoe UI" />
+                            </Border>
+                            <TextBlock Text="{Binding CurrentUser.FullName}"
+                                       FontFamily="Tajawal, Segoe UI"
+                                       FontSize="14"
+                                       VerticalAlignment="Center"
+                                       Foreground="{StaticResource TextPrimaryBrush}" />
+
+                            <!-- Window controls -->
+                            <Button Content="—" FontSize="14" Foreground="#94A3B8"
+                                    Margin="24,0,0,0" Cursor="Hand"
+                                    Click="MinimizeWindow_Click">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="bg" Background="Transparent"
+                                                CornerRadius="8" Width="32" Height="32">
+                                            <ContentPresenter HorizontalAlignment="Center"
+                                                              VerticalAlignment="Center" />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="bg" Property="Background" Value="#F1F5F9" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                            <Button Content="✕" FontSize="14" Foreground="#94A3B8"
+                                    Margin="4,0,0,0" Cursor="Hand"
+                                    Click="CloseWindow_Click">
+                                <Button.Template>
+                                    <ControlTemplate TargetType="Button">
+                                        <Border x:Name="bg" Background="Transparent"
+                                                CornerRadius="8" Width="32" Height="32">
+                                            <ContentPresenter HorizontalAlignment="Center"
+                                                              VerticalAlignment="Center" />
+                                        </Border>
+                                        <ControlTemplate.Triggers>
+                                            <Trigger Property="IsMouseOver" Value="True">
+                                                <Setter TargetName="bg" Property="Background" Value="#FEE2E2" />
+                                            </Trigger>
+                                        </ControlTemplate.Triggers>
+                                    </ControlTemplate>
+                                </Button.Template>
+                            </Button>
+                        </StackPanel>
+                    </Grid>
+                </Border>
+
+                <!-- Page Content -->
+                <ContentControl Grid.Row="1" Margin="24,24,24,16"
+                                Content="{Binding CurrentPage}">
+                    <ContentControl.Resources>
+                        <DataTemplate DataType="{x:Type vm:DashboardViewModel}">
+                            <dashboard:DashboardPage />
+                        </DataTemplate>
+                        <DataTemplate DataType="{x:Type vm:POSViewModel}">
+                            <pos:POSPage />
+                        </DataTemplate>
+                        <DataTemplate DataType="{x:Type vm:InventoryViewModel}">
+                            <inventory:InventoryPage />
+                        </DataTemplate>
+                        <DataTemplate DataType="{x:Type vm:CustomersViewModel}">
+                            <customers:CustomersPage />
+                        </DataTemplate>
+                        <DataTemplate DataType="{x:Type vm:SuppliersViewModel}">
+                            <suppliers:SuppliersPage />
+                        </DataTemplate>
+                        <DataTemplate DataType="{x:Type vm:ReportsViewModel}">
+                            <reports:ReportsPage />
+                        </DataTemplate>
+                        <DataTemplate DataType="{x:Type vm:SettingsViewModel}">
+                            <settings:SettingsPage />
+                        </DataTemplate>
+                    </ContentControl.Resources>
+                </ContentControl>
+            </Grid>
+        </Grid>
+    </Border>
+</Window>
